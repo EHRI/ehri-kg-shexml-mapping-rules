@@ -22,6 +22,7 @@ ITERATOR cb_iterator <jsonpath: $.data.AuthoritativeSet.authorities.items[*]> {
     ITERATOR dates <description.dates[*]> {
         FIELD startDate <startDate>
         FIELD endDate <endDate>
+        FIELD edtf <edtf>
         POPPED_FIELD cb_id <id>
         POPPED_FIELD typeOfEntity <typeOfEntity>
     }
@@ -74,8 +75,8 @@ ehri:CBAndFamily ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.id, cbs
     rdfs:seeAlso [transformers.removeSquareBrackets(cbs.sourceLink) IF validators.isURL(cbs.sourceLink)] ;
     ehri:sources [transformers.removeSquareBrackets(cbs.sourceLink) IF validators.nonURL(cbs.sourceLink)] @[cbs.languageCode MATCHING langcode_two_digit_equivalent] ; 
     rico:date [cbs.datesOfExistence] xsd:string ; 
-	rico:hasBeginningDate @ehri:CBBeginningDate ;
-	rico:hasEndDate @ehri:CBEndDate ;
+	rico:isAssociatedWithDate @ehri:CBDate ;
+	rico:isAssociatedWithDate @ehri:FamilyDate ;
     # rico:agentHasOrHadLocation @ehri:AuthorityPlace ; # This is not present in the API and it will be difficult to determine the correct prefix among cities, countries and regions.
     rico:hasOrHadLegalStatus @ehri:AuthorityLegalStatus ;
     rico:performsOrPerformed @ehri:AuthorityOccupation ;
@@ -105,16 +106,20 @@ ehri:AgentParallelName ehri_vocabularies:[transformers.combinedPathParallelNames
 	rico:isOrWasAgentNameOf ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cb.cb_iterator.parallelFormsOfName.cb_id, cb.cb_iterator.parallelFormsOfName.typeOfEntity)] ;
 }
 
-ehri:CBBeginningDate ehri_dates:[cbs.dates.startDate] { 
+ehri:CBDate ehri_cb:[cbs.dates.cb_id + "/dates/" + cbs.dates.edtf IF validators.isCB(cbs.dates.typeOfEntity)] {
 	a rico:Date ;
-	rico:normalizedDateValue [cbs.dates.startDate] xsd:string ;
-	rico:isBeginningDateOf ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.dates.cb_id, cbs.dates.typeOfEntity)] ;
+	rico:normalizedDateValue [cbs.dates.edtf] loc:edtf ;
+	rico:beginningDate [cbs.dates.startDate] xsd:date ;
+	rico:endDate [cbs.dates.endDate] xsd:date ;
+	rico:isDateAssociatedWith ehri_cb:[cbs.dates.cb_id] ;
 }
 
-ehri:CBEndDate ehri_dates:[cbs.dates.endDate] { 
+ehri:FamilyDate ehri_families:[cbs.dates.cb_id + "/dates/" + cbs.dates.edtf IF validators.isFamily(cbs.dates.typeOfEntity)] {
 	a rico:Date ;
-	rico:normalizedDateValue [cbs.dates.endDate] xsd:string ;
-	rico:isEndDateOf ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.dates.cb_id, cbs.dates.typeOfEntity)] ;
+	rico:normalizedDateValue [cbs.dates.edtf] loc:edtf ;
+	rico:beginningDate [cbs.dates.startDate] xsd:date ;
+	rico:endDate [cbs.dates.endDate] xsd:date ;
+	rico:isDateAssociatedWith ehri_families:[cbs.dates.cb_id] ;
 }
 
 ehri:AuthorityLegalStatus ehri_vocabularies:[transformers.combinedPathHistoricalAgentLegalStatus(cbs.id, cbs.typeOfEntity) IF validators.nonEmpty(cbs.legalStatus)] { 
