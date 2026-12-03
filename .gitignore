@@ -1,0 +1,16 @@
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Scala/Metals tooling, should the functions be opened in an IDE
+.bsp/
+.metals/
+.bloop/
+target/

@@ -1,6 +1,7 @@
 #This should be changed whenever ShExML allows to stack various IMPORTS
 ITERATOR people_iterator <jsonpath: $.data.historicalAgents.items[*]> {
 	PUSHED_FIELD id <identifier>
+    FIELD ark <ark>
     FIELD name <description.name>
     FIELD lastName <description.lastName>
     FIELD firstName <description.firstName>
@@ -70,6 +71,7 @@ ehri:Person ehri_pers:[person.id] {
     rico:authorizedBy @ehri:AuthorityMandate ;
     ehri:structureOrGenealogy [person.structure] @[person.languageCode MATCHING langcode_two_digit_equivalent] ; # This can be divided in structure of cb and genealogy of family if needed
     rico:generalDescription [person.generalContext] @[person.languageCode MATCHING langcode_two_digit_equivalent] ;
+    schema:sameAs n2t:[person.ark] ;
 }
 
 ehri:Link ehri_units:[person.links.targets.unit_id] {
