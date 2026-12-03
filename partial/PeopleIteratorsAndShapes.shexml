@@ -21,6 +21,7 @@ ITERATOR people_iterator <jsonpath: $.data.AuthoritativeSet.authorities.items[*]
     ITERATOR dates <description.dates[*]> {
         FIELD startDate <startDate>
         FIELD endDate <endDate>
+        FIELD edtf <edtf>
         POPPED_FIELD person_id <id>
     }
     ITERATOR otherFormsOfName <description.otherFormsOfName> {
@@ -60,8 +61,7 @@ ehri:Person ehri_pers:[person.id] {
     rdfs:seeAlso [transformers.removeSquareBrackets(person.sourceLink) IF validators.isURL(person.sourceLink)] ;
     ehri:sources [transformers.removeSquareBrackets(person.sourceLink) IF validators.nonURL(person.sourceLink)] @[person.languageCode MATCHING langcode_two_digit_equivalent] ; 
     rico:date [person.datesOfExistence] xsd:string ; 
-	rico:hasBirthDate @ehri:PersonBeginningDate ;
-	rico:hasDeathDate @ehri:PersonEndDate ;
+	rico:isAssociatedWithDate @ehri:PersonDate ;
     # rico:agentHasOrHadLocation @ehri:AuthorityPlace ; # It will be difficult to determine the correct prefix among cities, countries and regions.
     rico:hasOrHadLegalStatus @ehri:AuthorityLegalStatus ;
     rico:performsOrPerformed @ehri:AuthorityOccupation ;
@@ -91,16 +91,12 @@ ehri:AgentParallelName ehri_pers:[parallel_name_id] {
 	rico:isOrWasAgentNameOf ehri_pers:[person.parallelFormsOfName.person_id] ;
 }
 
-ehri:PersonBeginningDate ehri_dates:[person.dates.startDate] { 
+ehri:PersonDate ehri_pers:[person.dates.person_id + "/dates/" + person.dates.edtf] {
 	a rico:Date ;
-	rico:normalizedDateValue [person.dates.startDate] xsd:string ;
-	rico:isBirthDateOf ehri_pers:[person.dates.person_id] ;
-}
-
-ehri:PersonEndDate ehri_dates:[person.dates.endDate] { 
-	a rico:Date ;
-	rico:normalizedDateValue [person.dates.endDate] xsd:string ;
-	rico:isDeathDateOf ehri_pers:[person.dates.person_id] ;
+	rico:normalizedDateValue [person.dates.edtf] loc:edtf ;
+	rico:beginningDate [person.dates.startDate] xsd:date ;
+	rico:endDate [person.dates.endDate] xsd:date ;
+	rico:isDateAssociatedWith ehri_pers:[person.dates.person_id] ;
 }
 
 ehri:AuthorityLegalStatus ehri_pers:[transformers.combinedPathPersonLegalStatus(person.id) IF validators.nonEmpty(person.legalStatus)] {
