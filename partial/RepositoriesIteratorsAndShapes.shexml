@@ -1,5 +1,6 @@
 ITERATOR repositories_iterator <jsonpath: $.data.repositories.items[*]> {
 	PUSHED_FIELD id <id>
+	FIELD ark <ark>
   	FIELD type <type>
 	FIELD identifier <identifier>
 	PUSHED_FIELD lat <latitude>
@@ -94,6 +95,7 @@ ehri:Institution ehri_institutions:[organization.id] {
 	rico:hasOrHadAgentName @ehri:AgentParallelName ;
 	rico:hasOrHadAgentName @ehri:AgentOtherName ;
 	rico:authorizedBy @ehri:Mandate ;
+	schema:sameAs n2t:[organization.ark] ;
 }
 
 ehri:InstitutionLocation ehri_institutions:[transformers.combinedPathInstitutionLocation(organization.descriptions.addresses.repository_id, organization.descriptions.addresses.repository_id.index())] { 

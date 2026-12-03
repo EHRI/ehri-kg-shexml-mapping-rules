@@ -1,5 +1,6 @@
 ITERATOR concept_iterator <jsonpath: $.data.concepts.items[*]> {
 	PUSHED_FIELD item_id <identifier>
+	FIELD ark <ark>
 	FIELD uri <uri>
 	FIELD see_also <seeAlso>
 	FIELD latitude <latitude>
@@ -50,6 +51,7 @@ ehri:Concept ehri_vocabs:[transformers.generateVocabUri(concept.vocabulary_id, c
   skos:scopeNote [concept.descriptions.scope_note] @[concept.descriptions.langcode MATCHING langcode_two_digit_equivalent] ;
   # This cannot be generated at the moment, JSONPath functions are not supported in ShExML
   #skos:topConceptOf ehri_vocabs:[concept.vocabulary_id IF validators.greaterThanZero(concept.broader_length)] ;
+  schema:sameAs n2t:[concept.ark] ;
 }
 
 ehri:ConceptLink ehri_units:[concept.links.targets.unit_id] {
