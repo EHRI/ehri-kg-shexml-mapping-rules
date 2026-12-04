@@ -75,4 +75,14 @@ class Validators {
     }
 
     def greaterThanZero(value: String): Boolean = value.toFloat > 0
+
+    // Whether an access point's item is in the KG: only agents and concepts in EHRI's own authority sets and
+    // vocabularies, e.g. ehri_pers or ehri_terms, are
+    def isEhriAgent(itemType: String, id: String): Boolean = {
+        itemType == "HistoricalAgent" && id.startsWith("ehri_")
+    }
+
+    def isEhriAgentOrConcept(itemType: String, id: String): Boolean = {
+        (itemType == "HistoricalAgent" || itemType == "CvocConcept") && id.startsWith("ehri_")
+    }
 }

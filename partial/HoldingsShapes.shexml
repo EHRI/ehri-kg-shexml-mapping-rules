@@ -90,3 +90,17 @@ ehri:AlternateIds ehri_units:[transformers.combinedPathHoldingAlternateIDs(holdi
 	rico:textualValue [holding.otherIdentifiers.identifier] xsd:string ;
 	rico:isOrWasIdentifierOf ehri_units:[holding.otherIdentifiers.holding_id] ;
 }
+
+# The unit's creators and subjects, from its access points, when they are in EHRI's own authority sets and vocabularies
+ehri:HoldingAccessPoints ehri_units:[holding.holding_id] {
+	rico:hasCreator ehri_vocabularies:[transformers.vocabularyPath(holding.creators.id) IF validators.isEhriAgent(holding.creators.type, holding.creators.id)] ;
+	rico:hasOrHadSubject ehri_vocabularies:[transformers.vocabularyPath(holding.subjects.id) IF validators.isEhriAgentOrConcept(holding.subjects.type, holding.subjects.id)] ;
+}
+
+ehri:HoldingCreator ehri_vocabularies:[transformers.vocabularyPath(holding.creators.id) IF validators.isEhriAgent(holding.creators.type, holding.creators.id)] {
+	rico:isCreatorOf ehri_units:[holding.creators.holding_id] ;
+}
+
+ehri:HoldingSubject ehri_vocabularies:[transformers.vocabularyPath(holding.subjects.id) IF validators.isEhriAgentOrConcept(holding.subjects.type, holding.subjects.id)] {
+	rico:isOrWasSubjectOf ehri_units:[holding.subjects.holding_id] ;
+}
