@@ -57,6 +57,16 @@ ITERATOR components_iterator <jsonpath: $.data.documentaryUnits.items[*]> {
 		FIELD identifier <[*]>
 		POPPED_FIELD holding_id <holding_id>
 	}
+	ITERATOR creators <creators[*]> {
+		FIELD id <item.id>
+		FIELD type <item.type>
+		POPPED_FIELD holding_id <holding_id>
+	}
+	ITERATOR subjects <subjects[*]> {
+		FIELD id <item.id>
+		FIELD type <item.type>
+		POPPED_FIELD holding_id <holding_id>
+	}
 }
 
 EXPRESSION holding <holdings.components_iterator>
