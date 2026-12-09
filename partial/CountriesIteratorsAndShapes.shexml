@@ -1,5 +1,6 @@
 ITERATOR countries_iterator <jsonpath: $.data.countries.items[*]> {
 	FIELD id <id>
+	FIELD ark <ark>
   	FIELD type <type>
 	FIELD identifier <identifier>
   	FIELD name <name>
@@ -20,4 +21,5 @@ ehri:Country ehri_countries:[country.id] {
 	ehri:archivalSituation [country.situation] @en ;
 	ehri:researchSummary [country.summary] @en ;
 	ehri:researchExtensive [country.extensive] @en ;
+	schema:sameAs n2t:[country.ark] ;
 }

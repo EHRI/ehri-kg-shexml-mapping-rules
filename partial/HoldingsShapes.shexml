@@ -39,6 +39,7 @@ ehri:Holding ehri_units:[holding.holding_id] { # common shape
 	rico:hasOrHadHolder ehri_institutions:[holding.repositoryId] ;
 	rdfs:seeAlso [holding.descriptions.ref IF validators.isURL(holding.descriptions.ref)] ;
 	rico:hasOrHadIdentifier @ehri:AlternateIds ;
+	schema:sameAs n2t:[holding.ark] ;
 }
 
 ehri:Institution ehri_institutions:[holding.repositoryId] {

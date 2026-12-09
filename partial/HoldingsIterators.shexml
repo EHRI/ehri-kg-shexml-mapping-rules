@@ -1,5 +1,6 @@
 ITERATOR components_iterator <jsonpath: $.data.documentaryUnits.items[*]> {
 	PUSHED_FIELD holding_id <id>
+	FIELD ark <ark>
 	FIELD parentId <parent.id>
 	FIELD identifier <identifier>
 	FIELD itemCount <itemCount>
