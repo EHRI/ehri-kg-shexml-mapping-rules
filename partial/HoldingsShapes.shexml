@@ -13,8 +13,7 @@ ehri:Holding ehri_units:[holding.holding_id] { # common shape
 	rico:recordResourceExtent [holding.descriptions.extentAndMedium] @[holding.descriptions.languageCode MATCHING langcode_two_digit_equivalent] ;
 	rico:recordResourceStructure [holding.descriptions.systemOfArrangement] @[holding.descriptions.languageCode MATCHING langcode_two_digit_equivalent] ;
 	rico:date [holding.descriptions.unitDates] xsd:string ;
-	rico:hasBeginningDate @ehri:HoldingBeginningDate ;
-	rico:hasEndDate @ehri:HoldingEndDate ;
+	rico:hasCreationDate @ehri:HoldingCreationDate ;
 	rico:isOrWasIncludedIn ehri_units:[holding.parentId] ;
 	rico:resultsOrResultedFrom @ehri:Acquisition ;
 	rico:identifier [holding.identifier] xsd:string ;
@@ -52,16 +51,12 @@ ehri:HoldingParralelFormOfName ehri_units:[parallel_name_id] {
 	rico:isOrWasTitleOf ehri_units:[holding.descriptions.parallelFormsOfName.holding_id] ;
 }
 
-ehri:HoldingBeginningDate ehri_dates:[holding.descriptions.dates.startDate] { 
+ehri:HoldingCreationDate ehri_units:[dates.datePath(holding.descriptions.dates.holding_id, holding.descriptions.dates.edtf)] {
 	a rico:Date ;
-	rico:normalizedDateValue [holding.descriptions.dates.startDate] xsd:string ;
-	rico:isBeginningDateOf ehri_units:[holding.descriptions.dates.holding_id] ;
-}
-
-ehri:HoldingEndDate ehri_dates:[holding.descriptions.dates.endDate] { 
-	a rico:Date ;
-	rico:normalizedDateValue [holding.descriptions.dates.endDate] xsd:string ;
-	rico:isEndDateOf ehri_units:[holding.descriptions.dates.holding_id] ;
+	rico:normalizedDateValue [holding.descriptions.dates.edtf] loc:edtf ;
+	rico:beginningDate [holding.descriptions.dates.startDate] xsd:date ;
+	rico:endDate [holding.descriptions.dates.endDate] xsd:date ;
+	rico:isCreationDateOf ehri_units:[holding.descriptions.dates.holding_id] ;
 }
 
 ehri:ArchiveComponent ehri_units:[holding.parentId] {

@@ -8,8 +8,7 @@ PREFIX ehri_languages: <http://lod.ehri-project-test.eu/languages/>
 PREFIX ehri_parallel_name: <http://lod.ehri-project-test.eu/parallelNames/>
 PREFIX ehri_material_script: <http://lod.ehri-project-test.eu/materialScripts/>
 PREFIX ehri_cb: <http://lod.ehri-project-test.eu/vocabularies/ehri-cb/>
-PREFIX ehri_vocabularies: <http://lod.ehri-project-test.eu/vocabularies/>
-PREFIX ehri_dates: <http://lod.ehri-project-test.eu/dates/>
+PREFIX loc: <http://id.loc.gov/datatypes/>
 PREFIX dbr: <http://dbpedia.org/resource/>
 PREFIX schema: <http://schema.org/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -20,3 +19,4 @@ PREFIX ric_rst: <https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#>
 PREFIX ehri_rst: <http://lod.ehri-project-test.eu/vocabularies/recordSetTypes#>
 FUNCTIONS transformers <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Transformers.scala>
 FUNCTIONS validators <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Validators.scala>
+FUNCTIONS dates <java: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Dates.java>

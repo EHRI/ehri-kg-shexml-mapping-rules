@@ -6,7 +6,6 @@ ITERATOR concept_iterator <jsonpath: $.data.concepts.items[*]> {
 	FIELD latitude <latitude>
 	FIELD longitude <longitude>
   PUSHED_FIELD vocabulary_id <vocabulary.identifier>
-  FIELD broader_length <broader.length()>
   ITERATOR broader <broader[*]> {
     FIELD id <identifier>
     POPPED_FIELD vocabulary_set <vocabulary_id>

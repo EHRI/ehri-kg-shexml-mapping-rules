@@ -42,6 +42,7 @@ ITERATOR components_iterator <jsonpath: $.data.documentaryUnits.items[*]> {
 		ITERATOR dates <dates[*]> {
 			FIELD startDate <startDate>
 			FIELD endDate <endDate>
+			FIELD edtf <edtf>
 			POPPED_FIELD holding_id <holding_id>
 		}
 		ITERATOR scriptOfMaterial <scriptOfMaterial> {
