@@ -107,7 +107,7 @@ ehri:AgentParallelName ehri_vocabularies:[transformers.combinedPathParallelNames
 	rico:isOrWasAgentNameOf ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cb.cb_iterator.parallelFormsOfName.cb_id, cb.cb_iterator.parallelFormsOfName.typeOfEntity)] ;
 }
 
-ehri:CBDate ehri_cb:[cbs.dates.cb_id + "/dates/" + cbs.dates.edtf IF validators.isCB(cbs.dates.typeOfEntity)] {
+ehri:CBDate ehri_cb:[dates.datePath(cbs.dates.cb_id, cbs.dates.edtf) IF validators.isCB(cbs.dates.typeOfEntity)] {
 	a rico:Date ;
 	rico:normalizedDateValue [cbs.dates.edtf] loc:edtf ;
 	rico:beginningDate [cbs.dates.startDate] xsd:date ;
@@ -115,7 +115,7 @@ ehri:CBDate ehri_cb:[cbs.dates.cb_id + "/dates/" + cbs.dates.edtf IF validators.
 	rico:isDateAssociatedWith ehri_cb:[cbs.dates.cb_id] ;
 }
 
-ehri:FamilyDate ehri_families:[cbs.dates.cb_id + "/dates/" + cbs.dates.edtf IF validators.isFamily(cbs.dates.typeOfEntity)] {
+ehri:FamilyDate ehri_families:[dates.datePath(cbs.dates.cb_id, cbs.dates.edtf) IF validators.isFamily(cbs.dates.typeOfEntity)] {
 	a rico:Date ;
 	rico:normalizedDateValue [cbs.dates.edtf] loc:edtf ;
 	rico:beginningDate [cbs.dates.startDate] xsd:date ;

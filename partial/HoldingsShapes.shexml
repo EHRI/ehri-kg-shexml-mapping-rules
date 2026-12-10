@@ -50,7 +50,7 @@ ehri:HoldingParralelFormOfName ehri_units:[parallel_name_id] {
 	rico:isOrWasTitleOf ehri_units:[holding.descriptions.parallelFormsOfName.holding_id] ;
 }
 
-ehri:HoldingCreationDate ehri_units:[holding.descriptions.dates.holding_id + "/dates/" + holding.descriptions.dates.edtf] {
+ehri:HoldingCreationDate ehri_units:[dates.datePath(holding.descriptions.dates.holding_id, holding.descriptions.dates.edtf)] {
 	a rico:Date ;
 	rico:normalizedDateValue [holding.descriptions.dates.edtf] loc:edtf ;
 	rico:beginningDate [holding.descriptions.dates.startDate] xsd:date ;

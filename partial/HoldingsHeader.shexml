@@ -18,3 +18,4 @@ PREFIX ric_rst: <https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#>
 PREFIX ehri_rst: <http://lod.ehri-project-test.eu/vocabularies/recordSetTypes#>
 FUNCTIONS transformers <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Transformers.scala>
 FUNCTIONS validators <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Validators.scala>
+FUNCTIONS dates <java: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Dates.java>
