@@ -1,6 +1,7 @@
 #This should be changed whenever ShExML allows to stack various IMPORTS
 ITERATOR people_iterator <jsonpath: $.data.historicalAgents.items[*]> {
 	PUSHED_FIELD id <identifier>
+    FIELD ark <ark>
     FIELD name <description.name>
     FIELD lastName <description.lastName>
     FIELD firstName <description.firstName>
@@ -13,12 +14,6 @@ ITERATOR people_iterator <jsonpath: $.data.historicalAgents.items[*]> {
     FIELD structure <description.structure>
     FIELD generalContext <description.generalContext>
     FIELD occupation <description.occupation>
-  	ITERATOR links <links[*]> {
-        ITERATOR targets <targets[?(@.type=='DocumentaryUnit')]> {
-            FIELD unit_id <id>
-            POPPED_FIELD person_id <id>
-        }    
-    }
     ITERATOR dates <description.dates[*]> {
         FIELD startDate <startDate>
         FIELD endDate <endDate>
@@ -73,14 +68,7 @@ ehri:Person ehri_pers:[person.id] {
     rico:authorizedBy @ehri:AuthorityMandate ;
     ehri:structureOrGenealogy [person.structure] @[person.languageCode MATCHING langcode_two_digit_equivalent] ; # This can be divided in structure of cb and genealogy of family if needed
     rico:generalDescription [person.generalContext] @[person.languageCode MATCHING langcode_two_digit_equivalent] ;
-}
-
-ehri:Link ehri_units:[person.links.targets.unit_id] {
-    rico:hasOrHadSubject ehri_pers:[person.links.targets.person_id] ;
-}
-
-ehri:LinkInverse ehri_pers:[person.links.targets.person_id] {
-    rico:isOrWasSubjectOf ehri_units:[person.links.targets.unit_id] ;
+    schema:sameAs n2t:[person.ark] ;
 }
 
 ehri:AgentOtherName ehri_pers:[other_name_id] {
