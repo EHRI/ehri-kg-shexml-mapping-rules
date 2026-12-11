@@ -65,8 +65,6 @@ ITERATOR repositories_iterator <jsonpath: $.data.repositories.items[*]> {
 }
 
 EXPRESSION organization <repositories.repositories_iterator>
-EXPRESSION parallel_name_id <repositories.repositories_iterator.descriptions.parallelFormsOfName.repository_id + "/parallelNames/" + repositories.repositories_iterator.descriptions.parallelFormsOfName.name>
-EXPRESSION other_name_id <repositories.repositories_iterator.descriptions.otherFormsOfName.repository_id + "/otherNames/" + repositories.repositories_iterator.descriptions.otherFormsOfName.name>
 
 
 ####################
@@ -117,7 +115,7 @@ ehri:InstitutionAddress ehri_institutions:[transformers.combinedPathInstitutionA
 	rico:isOrWasPhysicalLocationOf ehri_institutions:[transformers.combinedPathInstitutionLocation(organization.descriptions.addresses.repository_id, organization.descriptions.addresses.repository_id.index())] ;
 }
 
-ehri:Coordinates ehri_institutions:[transformers.combinedPathInstitutionCoordinates(organization.descriptions.addresses.repository_id) IF validators.nonEmpty(organization.descriptions.addresses.lat)] {
+ehri:Coordinates ehri_institutions:[organization.descriptions.addresses.repository_id + "/coordinates/1" IF validators.nonEmpty(organization.descriptions.addresses.lat)] {
 	a rico:Coordinates ;
 	rico:latitude [organization.descriptions.addresses.lat] xsd:decimal ;
 	rico:longitude [organization.descriptions.addresses.long] xsd:decimal ;
@@ -139,19 +137,19 @@ ehri:City ehri_cities:[organization.descriptions.addresses.municipality] {
 	# To be implemented owl:sameAs
 }
 
-ehri:AgentParallelName ehri_institutions:[parallel_name_id] {
+ehri:AgentParallelName ehri_institutions:[organization.descriptions.parallelFormsOfName.repository_id + "/parallelNames/" + organization.descriptions.parallelFormsOfName.name] {
 	a ehri:ParallelAgentName ;
 	rico:name [organization.descriptions.parallelFormsOfName.name] ;
 	rico:isOrWasAgentNameOf ehri_institutions:[organization.descriptions.parallelFormsOfName.repository_id] ;
 }
 
-ehri:AgentOtherName ehri_institutions:[other_name_id] { 
+ehri:AgentOtherName ehri_institutions:[organization.descriptions.otherFormsOfName.repository_id + "/otherNames/" + organization.descriptions.otherFormsOfName.name] { 
 	a ehri:AlternateAgentName ;
 	rico:name [organization.descriptions.otherFormsOfName.name] ;
 	rico:isOrWasAgentNameOf ehri_institutions:[organization.descriptions.otherFormsOfName.repository_id] ;
 }
 
-ehri:Mandate ehri_institutions:[transformers.combinedPathInstitutionMandates(organization.id) IF validators.nonEmpty(organization.descriptions.mandates)] {
+ehri:Mandate ehri_institutions:[organization.id + "/mandates/1" IF validators.nonEmpty(organization.descriptions.mandates)] {
 	a rico:Mandate ;
 	rico:generalDescription [organization.descriptions.mandates] @[organization.descriptions.languageCode MATCHING langcode_two_digit_equivalent] ;
 	rico:authorizes ehri_institutions:[organization.descriptions.repository_id] ;

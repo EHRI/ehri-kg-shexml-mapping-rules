@@ -29,13 +29,13 @@ ITERATOR data <jsonpath: $.data> {
 EXPRESSION concept <concepts.concept_iterator>
 EXPRESSION test2 <concepts.data>
 
-ehri:Concept ehri_vocabs:[transformers.generateVocabUri(concept.vocabulary_id, concept.item_id)] {
+ehri:Concept ehri_vocabs:[concept.vocabulary_id + "/" + concept.item_id] {
   a skos:Concept ;
   # this is the closest conversion reachable at the moment due to limitations in ShExML and JSONPath
   skos:prefLabel [concept.descriptions.name] @[concept.descriptions.langcode MATCHING langcode_two_digit_equivalent] ;
   skos:altLabel [concept.descriptions.alt_label] @[concept.descriptions.langcode MATCHING langcode_two_digit_equivalent] ;
-  skos:broader ehri_vocabs:[transformers.generateVocabUri(concept.broader.vocabulary_set, concept.broader.id)] ;
-  skos:narrower ehri_vocabs:[transformers.generateVocabUri(concept.narrower.vocabulary_set, concept.narrower.id)] ;
+  skos:broader ehri_vocabs:[concept.broader.vocabulary_set + "/" + concept.broader.id] ;
+  skos:narrower ehri_vocabs:[concept.narrower.vocabulary_set + "/" + concept.narrower.id] ;
   rdfs:seeAlso [concept.see_also] ;
   skos:inScheme ehri_vocabs:[concept.vocabulary_id] ;
   geo:lat [concept.latitude] xsd:decimal ;

@@ -14,6 +14,6 @@ PREFIX ehri_activity: <http://lod.ehri-project-test.eu/activities/>
 PREFIX n2t: <https://n2t.net/>
 PREFIX schema: <http://schema.org/>
 PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
-FUNCTIONS validators <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Validators.scala>
-FUNCTIONS dates <java: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Dates.java>
-FUNCTIONS transformers <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/main/functions/Transformers.scala>
+FUNCTIONS validators <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/functions/Validators.scala>
+FUNCTIONS dates <java: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/functions/Dates.java>
+FUNCTIONS transformers <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/functions/Transformers.scala>

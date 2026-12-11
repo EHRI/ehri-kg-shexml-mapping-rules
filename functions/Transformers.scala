@@ -127,8 +127,10 @@ class Transformers {
     // The path of an agent or concept from its global id, e.g. ehri-pers/000001 for ehri_pers-000001,
     // with families under ehri-families as in getFamilyOrCbPrefix
     def vocabularyPath(id: String): String = {
-        val Array(set, identifier) = id.split("-", 2)
-        val path = set.replace('_', '-')
-        s"${if (path == "ehri-fm") "ehri-families" else path}/$identifier"
+        if(id.contains("-")) {
+            val Array(set, identifier) = id.split("-", 2)
+            val path = set.replace('_', '-')
+            s"${if (path == "ehri-fm") "ehri-families" else path}/$identifier"
+        } else id
     }
 }

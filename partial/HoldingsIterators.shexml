@@ -72,4 +72,3 @@ ITERATOR components_iterator <jsonpath: $.data.documentaryUnits.items[*]> {
 }
 
 EXPRESSION holding <holdings.components_iterator>
-EXPRESSION parallel_name_id <holdings.components_iterator.descriptions.parallelFormsOfName.holding_id + "/parallelNames/" + holdings.components_iterator.descriptions.parallelFormsOfName.name>
