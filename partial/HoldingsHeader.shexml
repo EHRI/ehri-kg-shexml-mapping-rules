@@ -18,6 +18,6 @@ PREFIX n2t: <https://n2t.net/>
 PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
 PREFIX ric_rst: <https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#>
 PREFIX ehri_rst: <http://lod.ehri-project-test.eu/vocabularies/recordSetTypes#>
-FUNCTIONS transformers <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/Transformers.scala>
-FUNCTIONS validators <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/functions/Validators.scala>
-FUNCTIONS dates <java: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/functions/Dates.java>
+FUNCTIONS transformers <scala: functions/Transformers.scala>
+FUNCTIONS validators <scala: functions/Validators.scala>
+FUNCTIONS dates <java: functions/Dates.java>
