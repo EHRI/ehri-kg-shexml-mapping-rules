@@ -14,5 +14,5 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX n2t: <https://n2t.net/>
 PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-FUNCTIONS transformers <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/functions/Transformers.scala>
-FUNCTIONS validators <scala: https://raw.githubusercontent.com/EHRI/ehri-kg-shexml-mapping-rules/refs/heads/develop/functions/Validators.scala>
+FUNCTIONS transformers <scala: functions/Transformers.scala>
+FUNCTIONS validators <scala: functions/Validators.scala>
