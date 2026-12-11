@@ -45,7 +45,7 @@ ehri:Institution ehri_institutions:[holding.repositoryId] {
 	rico:isOrWasHolderOf ehri_units:[holding.holding_id] ;
 }
 
-ehri:HoldingParralelFormOfName ehri_units:[parallel_name_id] { 
+ehri:HoldingParralelFormOfName ehri_units:[holding.descriptions.parallelFormsOfName.holding_id + "/parallelNames/" + holding.descriptions.parallelFormsOfName.name] { 
 	a rico:Title ;
 	rico:name [holding.descriptions.parallelFormsOfName.name] @[holding.descriptions.parallelFormsOfName.langCode MATCHING langcode_two_digit_equivalent] ;
 	rico:isOrWasTitleOf ehri_units:[holding.descriptions.parallelFormsOfName.holding_id] ;
@@ -69,7 +69,7 @@ ehri:Language ehri_languages:[holding.descriptions.languageOfMaterial.lang] {
 	rico:isOrWasLanguageOfSomeMembersOf ehri_units:[holding.descriptions.languageOfMaterial.holding_id] ;
 }
 
-ehri:Acquisition ehri_units:[transformers.combinedPathHoldingAcquisition(holding.holding_id) IF validators.nonEmpty(holding.descriptions.acquisition)] {
+ehri:Acquisition ehri_units:[holding.holding_id + "/acquisitions/1" IF validators.nonEmpty(holding.descriptions.acquisition)] {
 	a rico:Activity ;
 	rico:hasActivityType ehri:AcquisitionType ;
 	rico:generalDescription [holding.descriptions.acquisition] @[holding.descriptions.languageCode MATCHING langcode_two_digit_equivalent] ;
