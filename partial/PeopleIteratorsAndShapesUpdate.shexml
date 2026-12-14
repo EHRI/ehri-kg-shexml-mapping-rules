@@ -18,8 +18,6 @@ ITERATOR people_iterator <jsonpath: $.data.historicalAgents.items[*]> {
         FIELD startDate <startDate>
         FIELD endDate <endDate>
         FIELD edtf <edtf>
-        FIELD edtfStart <edtfStart>
-        FIELD edtfEnd <edtfEnd>
         POPPED_FIELD person_id <id>
     }
     ITERATOR otherFormsOfName <description.otherFormsOfName> {
@@ -57,8 +55,7 @@ ehri:Person ehri_pers:[person.id] {
     rdfs:seeAlso [transformers.removeSquareBrackets(person.sourceLink) IF validators.isURL(person.sourceLink)] ;
     ehri:sources [transformers.removeSquareBrackets(person.sourceLink) IF validators.nonURL(person.sourceLink)] @[person.languageCode MATCHING langcode_two_digit_equivalent] ; 
     rico:date [person.datesOfExistence] xsd:string ; 
-	rico:hasBirthDate @ehri:PersonBirthDate ;
-	rico:hasDeathDate @ehri:PersonDeathDate ;
+	rico:isAssociatedWithDate @ehri:PersonDate ;
     # rico:agentHasOrHadLocation @ehri:AuthorityPlace ; # It will be difficult to determine the correct prefix among cities, countries and regions.
     rico:hasOrHadLegalStatus @ehri:AuthorityLegalStatus ;
     rico:performsOrPerformed @ehri:AuthorityOccupation ;
@@ -81,19 +78,12 @@ ehri:AgentParallelName ehri_pers:[person.parallelFormsOfName.person_id + "/paral
 	rico:isOrWasAgentNameOf ehri_pers:[person.parallelFormsOfName.person_id] ;
 }
 
-# A person's dates of existence are from their birth to their death
-ehri:PersonBirthDate ehri_pers:[person.dates.person_id + "/dates/" + person.dates.edtfStart] {
+ehri:PersonDate ehri_pers:[person.dates.person_id + "/dates/" + person.dates.edtf] {
 	a rico:Date ;
-	rico:normalizedDateValue [person.dates.edtfStart] loc:edtf ;
+	rico:normalizedDateValue [person.dates.edtf] loc:edtf ;
 	rico:beginningDate [person.dates.startDate] xsd:date ;
-	rico:isBirthDateOf ehri_pers:[person.dates.person_id] ;
-}
-
-ehri:PersonDeathDate ehri_pers:[person.dates.person_id + "/dates/" + person.dates.edtfEnd] {
-	a rico:Date ;
-	rico:normalizedDateValue [person.dates.edtfEnd] loc:edtf ;
 	rico:endDate [person.dates.endDate] xsd:date ;
-	rico:isDeathDateOf ehri_pers:[person.dates.person_id] ;
+	rico:isDateAssociatedWith ehri_pers:[person.dates.person_id] ;
 }
 
 ehri:AuthorityLegalStatus ehri_pers:[person.id + "/legalStatuses/1" IF validators.nonEmpty(person.legalStatus)] {
