@@ -60,32 +60,33 @@ class Transformers {
         historicalAgentID + "/mandates/" + (index.toInt + 1)
     }
 
-    def combinedPathHistoricalAgentLegalStatus(historicalAgentID: String, cbType: String): String = {
-        s"${getFamilyOrCbPrefix(historicalAgentID, cbType)}/legalStatuses/1"
+    // These take an agent's global id, e.g. ehri_cb-000001: its path comes from its set, see vocabularyPath
+    def combinedPathHistoricalAgentLegalStatus(globalId: String): String = {
+        s"${vocabularyPath(globalId)}/legalStatuses/1"
     }
 
-    def combinedPathHistoricalAgentOccupation(historicalAgentID: String, cbType: String): String = {
-        s"${getFamilyOrCbPrefix(historicalAgentID, cbType)}/occupations/1"
+    def combinedPathHistoricalAgentOccupation(globalId: String): String = {
+        s"${vocabularyPath(globalId)}/occupations/1"
     }
 
-    def combinedPathHistoricalAgentFunction(historicalAgentID: String, cbType: String, index: String): String = {
-        s"${getFamilyOrCbPrefix(historicalAgentID, cbType)}/functions/${(index.toInt + 1)}"
+    def combinedPathHistoricalAgentFunction(globalId: String, index: String): String = {
+        s"${vocabularyPath(globalId)}/functions/${(index.toInt + 1)}"
     }
 
-    def combinedPathHistoricalAgentMandate(historicalAgentID: String, cbType: String, index: String): String = {
-        s"${getFamilyOrCbPrefix(historicalAgentID, cbType)}/mandates/${(index.toInt + 1)}"
+    def combinedPathHistoricalAgentMandate(globalId: String, index: String): String = {
+        s"${vocabularyPath(globalId)}/mandates/${(index.toInt + 1)}"
     }
 
     def recordOrRecordSet(levelOfDescription: String, itemCount: Int): String = {
         if(levelOfDescription == "item" && itemCount == 0) "Record" else "RecordSet"
     }
 
-    def combinedPathOtherNamesCbs(id: String, cbType: String, name: String): String = {
-        getFamilyOrCbPrefix(id, cbType) + "/otherNames/" + name
+    def combinedPathOtherNamesCbs(globalId: String, name: String): String = {
+        vocabularyPath(globalId) + "/otherNames/" + name
     }
 
-    def combinedPathParallelNamesCbs(id: String, cbType: String, name: String): String = {
-        getFamilyOrCbPrefix(id, cbType) + "/parallelNames/" + name
+    def combinedPathParallelNamesCbs(globalId: String, name: String): String = {
+        vocabularyPath(globalId) + "/parallelNames/" + name
     }
 
     def getRecordSetType(levelOfDescription: String): String = {
@@ -107,30 +108,17 @@ class Transformers {
         else ""
     }
 
-    def isFamily(cbType: String): Boolean = {
-        cbType == "family"
-    }
-
-    def isCB(cbType: String): Boolean = {
-        !isFamily(cbType)
-    }
-
-    def getFamilyOrCbPrefix(id: String, cbType: String): String = {
-        if(isFamily(cbType)) s"ehri-families/$id"
-        else s"ehri-cb/$id"
-    }
-
     def generateVocabUri(vocabularyId: String, itemId: String): String = {
         s"$vocabularyId/$itemId"
     }
 
-    // The path of an agent or concept from its global id, e.g. ehri-pers/000001 for ehri_pers-000001,
-    // with families under ehri-families as in getFamilyOrCbPrefix
+    // The path of an agent or concept from its global id, e.g. ehri-pers/000001 for ehri_pers-000001.
+    // The path comes from the set, never from the type of entity, so that it doesn't change if the type does
     def vocabularyPath(id: String): String = {
         if(id.contains("-")) {
             val Array(set, identifier) = id.split("-", 2)
             val path = set.replace('_', '-')
-            s"${if (path == "ehri-fm") "ehri-families" else path}/$identifier"
+            s"$path/$identifier"
         } else id
     }
 }
