@@ -142,15 +142,3 @@ ehri:IsCopyOfLocCop ehri_is_copy_of_relations:[links.loc_cop.targets.identifier]
     # The subject is an institution
     rico:relationHasSource ehri_institutions:[links.loc_cop.targets.target_id IF validators.areSourceAndTargetDifferentAndIsSubjectInstitution(links.loc_cop.targets.source_id, links.loc_cop.targets.target_id, links.loc_cop.targets.type)] ;
 }
-
-#####################
-### Creator links ###
-#####################
-
-ehri:HoldingCreator ehri_units:[links.creators.unit_id] {
-    rico:hasCreator ehri_cb:[transformers.removeCBPrefix(links.creators.cb_id) IF validators.hasCBPrefix(links.creators.cb_id)] ; # Apparently only CBs are returned in creator links, but this could be expanded if need be.
-}
-
-ehri:HoldingCreatorInverse ehri_cb:[transformers.removeCBPrefix(links.creators.cb_id) IF validators.hasCBPrefix(links.creators.cb_id)] {
-    rico:isCreatorOf ehri_units:[links.creators.unit_id] ; # Apparently only CBs are returned in creator links, but this could be expanded if need be.
-}
