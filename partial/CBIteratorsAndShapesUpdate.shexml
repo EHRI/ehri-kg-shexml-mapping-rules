@@ -1,6 +1,7 @@
 #This should be changed whenever ShExML allows to stack various IMPORTS
 ITERATOR cb_iterator <jsonpath: $.data.historicalAgents.items[*]> {
 	PUSHED_FIELD id <identifier>
+	PUSHED_FIELD gid <id>
     FIELD ark <ark>
     FIELD name <description.name>
     FIELD lastName <description.lastName>
@@ -9,7 +10,6 @@ ITERATOR cb_iterator <jsonpath: $.data.historicalAgents.items[*]> {
     FIELD sourceLink <description.source>
     FIELD datesOfExistence <description.datesOfExistence>
     FIELD biographicalHistory <description.biographicalHistory>
-    PUSHED_FIELD typeOfEntity <description.typeOfEntity>
     FIELD legalStatus <description.legalStatus>
     FIELD structure <description.structure>
     FIELD generalContext <description.generalContext>
@@ -19,34 +19,34 @@ ITERATOR cb_iterator <jsonpath: $.data.historicalAgents.items[*]> {
         FIELD endDate <endDate>
         FIELD edtf <edtf>
         POPPED_FIELD cb_id <id>
-        POPPED_FIELD typeOfEntity <typeOfEntity>
+        POPPED_FIELD cb_gid <gid>
     }
     ITERATOR otherFormsOfName <description.otherFormsOfName> {
         FIELD name<[*]>
         POPPED_FIELD cb_id <id>
-        POPPED_FIELD typeOfEntity <typeOfEntity>
+        POPPED_FIELD cb_gid <gid>
     }
     ITERATOR parallelFormsOfName <description.parallelFormsOfName> {
         FIELD name<[*]>
         POPPED_FIELD cb_id <id>
-        POPPED_FIELD typeOfEntity <typeOfEntity>
+        POPPED_FIELD cb_gid <gid>
     }
     ITERATOR funcs <description.functions> {
         FIELD func <[*]>
         POPPED_FIELD langCode <languageCode>
         POPPED_FIELD cb_id <id>
-        POPPED_FIELD typeOfEntity <typeOfEntity>
+        POPPED_FIELD cb_gid <gid>
     }
     ITERATOR place <description.place> {
         FIELD place <[*]>
         POPPED_FIELD cb_id <id>
-        POPPED_FIELD typeOfEntity <typeOfEntity>
+        POPPED_FIELD cb_gid <gid>
     }
     ITERATOR mandates <description.mandates> {
         FIELD mandate <[*]>
         POPPED_FIELD langCode <languageCode>
         POPPED_FIELD cb_id <id>
-        POPPED_FIELD typeOfEntity <typeOfEntity>
+        POPPED_FIELD cb_gid <gid>
     }
 }
 
@@ -54,15 +54,15 @@ EXPRESSION cbs <cb.cb_iterator>
 EXPRESSION other_name_id <cb.cb_iterator.otherFormsOfName.cb_id + "/otherNames/" + cb.cb_iterator.otherFormsOfName.name>
 EXPRESSION parallel_name_id <cb.cb_iterator.parallelFormsOfName.cb_id + "/parallelNames/" + cb.cb_iterator.parallelFormsOfName.name>
 
-ehri:CB ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.id, cbs.typeOfEntity) IF validators.isCB(cbs.typeOfEntity)] { # it is possible to use different prefixes for families and cbs
+ehri:CB ehri_vocabularies:[transformers.vocabularyPath(cbs.gid) IF validators.notInFamiliesSet(cbs.gid)] {
     a ehri:CorporateBody ;
 }
 
-ehri:Family ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.id, cbs.typeOfEntity) IF validators.isFamily(cbs.typeOfEntity)] { # it is possible to use different prefixes for families and cbs
+ehri:Family ehri_vocabularies:[transformers.vocabularyPath(cbs.gid) IF validators.inFamiliesSet(cbs.gid)] {
     a ehri:Family ;
 }
 
-ehri:CBAndFamily ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.id, cbs.typeOfEntity)] { # it is possible to use different prefixes for families and cbs
+ehri:CBAndFamily ehri_vocabularies:[transformers.vocabularyPath(cbs.gid)] {
     rico:name [cbs.name] @[cbs.languageCode MATCHING langcode_two_digit_equivalent] ;
     rico:history [cbs.biographicalHistory] @[cbs.languageCode MATCHING langcode_two_digit_equivalent] ;
     rico:hasOrHadAgentName @ehri:AgentParallelName ;
@@ -82,19 +82,19 @@ ehri:CBAndFamily ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.id, cbs
     schema:sameAs n2t:[cbs.ark] ;
 }
 
-ehri:AgentOtherName ehri_vocabularies:[transformers.combinedPathOtherNamesCbs(cb.cb_iterator.otherFormsOfName.cb_id, cb.cb_iterator.otherFormsOfName.typeOfEntity, cb.cb_iterator.otherFormsOfName.name)] { 
+ehri:AgentOtherName ehri_vocabularies:[transformers.combinedPathOtherNamesCbs(cb.cb_iterator.otherFormsOfName.cb_gid, cb.cb_iterator.otherFormsOfName.name)] { 
 	a ehri:AlternateAgentName ;
 	rico:name [cbs.otherFormsOfName.name] ;
-	rico:isOrWasAgentNameOf ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cb.cb_iterator.otherFormsOfName.cb_id, cb.cb_iterator.otherFormsOfName.typeOfEntity)] ;
+	rico:isOrWasAgentNameOf ehri_vocabularies:[transformers.vocabularyPath(cb.cb_iterator.otherFormsOfName.cb_gid)] ;
 }
 
-ehri:AgentParallelName ehri_vocabularies:[transformers.combinedPathParallelNamesCbs(cb.cb_iterator.parallelFormsOfName.cb_id, cb.cb_iterator.parallelFormsOfName.typeOfEntity, cb.cb_iterator.parallelFormsOfName.name)] { 
+ehri:AgentParallelName ehri_vocabularies:[transformers.combinedPathParallelNamesCbs(cb.cb_iterator.parallelFormsOfName.cb_gid, cb.cb_iterator.parallelFormsOfName.name)] { 
 	a ehri:ParallelAgentName ;
 	rico:name [cbs.parallelFormsOfName.name] ;
-	rico:isOrWasAgentNameOf ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cb.cb_iterator.parallelFormsOfName.cb_id, cb.cb_iterator.parallelFormsOfName.typeOfEntity)] ;
+	rico:isOrWasAgentNameOf ehri_vocabularies:[transformers.vocabularyPath(cb.cb_iterator.parallelFormsOfName.cb_gid)] ;
 }
 
-ehri:CBDate ehri_cb:[dates.datePath(cbs.dates.cb_id, cbs.dates.edtf) IF validators.isCB(cbs.dates.typeOfEntity)] {
+ehri:CBDate ehri_cb:[dates.datePath(cbs.dates.cb_id, cbs.dates.edtf) IF validators.notInFamiliesSet(cbs.dates.cb_gid)] {
 	a rico:Date ;
 	rico:normalizedDateValue [cbs.dates.edtf] loc:edtf ;
 	rico:beginningDate [cbs.dates.startDate] xsd:date ;
@@ -102,36 +102,36 @@ ehri:CBDate ehri_cb:[dates.datePath(cbs.dates.cb_id, cbs.dates.edtf) IF validato
 	rico:isDateAssociatedWith ehri_cb:[cbs.dates.cb_id] ;
 }
 
-ehri:FamilyDate ehri_families:[dates.datePath(cbs.dates.cb_id, cbs.dates.edtf) IF validators.isFamily(cbs.dates.typeOfEntity)] {
+ehri:FamilyDate ehri_fm:[dates.datePath(cbs.dates.cb_id, cbs.dates.edtf) IF validators.inFamiliesSet(cbs.dates.cb_gid)] {
 	a rico:Date ;
 	rico:normalizedDateValue [cbs.dates.edtf] loc:edtf ;
 	rico:beginningDate [cbs.dates.startDate] xsd:date ;
 	rico:endDate [cbs.dates.endDate] xsd:date ;
-	rico:isDateAssociatedWith ehri_families:[cbs.dates.cb_id] ;
+	rico:isDateAssociatedWith ehri_fm:[cbs.dates.cb_id] ;
 }
 
-ehri:AuthorityLegalStatus ehri_vocabularies:[transformers.combinedPathHistoricalAgentLegalStatus(cbs.id, cbs.typeOfEntity) IF validators.nonEmpty(cbs.legalStatus)] { 
+ehri:AuthorityLegalStatus ehri_vocabularies:[transformers.combinedPathHistoricalAgentLegalStatus(cbs.gid) IF validators.nonEmpty(cbs.legalStatus)] { 
     a rico:LegalStatus ;
     rico:generalDescription [cbs.legalStatus] @[cbs.languageCode MATCHING langcode_two_digit_equivalent] ;
-    rico:isOrWasLegalStatusOf ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.id, cbs.typeOfEntity)] ;
+    rico:isOrWasLegalStatusOf ehri_vocabularies:[transformers.vocabularyPath(cbs.gid)] ;
 }
 
-ehri:AuthorityOccupation ehri_vocabularies:[transformers.combinedPathHistoricalAgentOccupation(cbs.id, cbs.typeOfEntity) IF validators.nonEmpty(cbs.occupation)] {
+ehri:AuthorityOccupation ehri_vocabularies:[transformers.combinedPathHistoricalAgentOccupation(cbs.gid) IF validators.nonEmpty(cbs.occupation)] {
     a rico:Activity ;
     rico:hasActivityType rico:OccupationType ;
     rico:generalDescription [cbs.occupation] @[cbs.languageCode MATCHING langcode_two_digit_equivalent] ;
-    rico:isOrWasPerformedBy ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.id, cbs.typeOfEntity)] ;
+    rico:isOrWasPerformedBy ehri_vocabularies:[transformers.vocabularyPath(cbs.gid)] ;
 }
 
-ehri:AuthorityFunction ehri_vocabularies:[transformers.combinedPathHistoricalAgentFunction(cbs.funcs.cb_id, cbs.funcs.typeOfEntity, cbs.funcs.func.index()) IF validators.nonEmpty(cbs.funcs.func)] {
+ehri:AuthorityFunction ehri_vocabularies:[transformers.combinedPathHistoricalAgentFunction(cbs.funcs.cb_gid, cbs.funcs.func.index()) IF validators.nonEmpty(cbs.funcs.func)] {
     a rico:Activity ;
     rico:hasActivityType ehri:FunctionType ;
     rico:generalDescription [cbs.funcs.func] @[cbs.funcs.langCode MATCHING langcode_two_digit_equivalent] ;
-    rico:isOrWasPerformedBy ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.funcs.cb_id, cbs.funcs.typeOfEntity)] ;
+    rico:isOrWasPerformedBy ehri_vocabularies:[transformers.vocabularyPath(cbs.funcs.cb_gid)] ;
 }
 
-ehri:AuthorityMandate ehri_vocabularies:[transformers.combinedPathHistoricalAgentMandate(cbs.mandates.cb_id, cbs.mandates.typeOfEntity, cbs.mandates.mandate.index()) IF validators.nonEmpty(cbs.mandates.mandate)] {
+ehri:AuthorityMandate ehri_vocabularies:[transformers.combinedPathHistoricalAgentMandate(cbs.mandates.cb_gid, cbs.mandates.mandate.index()) IF validators.nonEmpty(cbs.mandates.mandate)] {
     a rico:Mandate ;
     rico:generalDescription [cbs.mandates.mandate] @[cbs.mandates.langCode MATCHING langcode_two_digit_equivalent] ;
-    rico:authorizes ehri_vocabularies:[transformers.getFamilyOrCbPrefix(cbs.mandates.cb_id, cbs.mandates.typeOfEntity)] ;
+    rico:authorizes ehri_vocabularies:[transformers.vocabularyPath(cbs.mandates.cb_gid)] ;
 } 

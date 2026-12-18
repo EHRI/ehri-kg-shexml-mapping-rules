@@ -16,6 +16,15 @@ class Validators {
         !isFamily(cbType)
     }
 
+    // Whether an agent, by its global id, is in the families set, which has its own path
+    def inFamiliesSet(globalId: String): Boolean = {
+        globalId.startsWith("ehri_fm-")
+    }
+
+    def notInFamiliesSet(globalId: String): Boolean = {
+        !inFamiliesSet(globalId)
+    }
+
     def isURL(input: String): Boolean = {
         try {
             // For the moment this allows to parse the output

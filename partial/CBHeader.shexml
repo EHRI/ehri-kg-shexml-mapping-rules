@@ -3,7 +3,7 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX ehri: <http://lod.ehri-project-test.eu/ontology#>
 PREFIX ehri_units: <http://lod.ehri-project-test.eu/units/>
 PREFIX ehri_cb: <http://lod.ehri-project-test.eu/vocabularies/ehri-cb/>
-PREFIX ehri_families: <http://lod.ehri-project-test.eu/vocabularies/ehri-families/>
+PREFIX ehri_fm: <http://lod.ehri-project-test.eu/vocabularies/ehri-fm/>
 PREFIX ehri_vocabularies: <http://lod.ehri-project-test.eu/vocabularies/>
 PREFIX ehri_other_name: <http://lod.ehri-project-test.eu/otherNames/>
 PREFIX ehri_parallel_name: <http://lod.ehri-project-test.eu/parallelNames/>
